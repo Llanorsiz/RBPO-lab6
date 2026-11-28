@@ -1,0 +1,444 @@
+openapi: 3.0.0
+info:
+  title: lab6
+  version: 1.0.0
+  description: ''
+servers:
+  - url: '{{base_url}}'
+paths:
+  /development-tasks:
+    get:
+      summary: All
+      responses: {}
+      tags:
+        - DevelopmentTask
+      security:
+        - BasicAuth: []
+    post:
+      summary: Create
+      responses: {}
+      tags:
+        - DevelopmentTask
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                productId:
+                  type: integer
+                assigneeUserId:
+                  type: integer
+                releaseId:
+                  type: integer
+                progress:
+                  type: string
+            example:
+              productId: 5
+              assigneeUserId: 1
+              releaseId: 2
+              progress: TO_DO
+  /development-tasks/1/assign/6:
+    patch:
+      summary: AssignTask
+      responses: {}
+      tags:
+        - DevelopmentTask
+      security:
+        - BearerAuth: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                productId:
+                  type: integer
+                assigneeUserId:
+                  type: integer
+                releaseId:
+                  type: integer
+                progress:
+                  type: string
+            example:
+              productId: 1
+              assigneeUserId: 1
+              releaseId: 2
+              progress: TO_DO
+  /development-tasks/1/complete:
+    patch:
+      summary: CompleteTask
+      responses: {}
+      tags:
+        - DevelopmentTask
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                productId:
+                  type: integer
+                assigneeUserId:
+                  type: integer
+                releaseId:
+                  type: integer
+                progress:
+                  type: string
+            example:
+              productId: 1
+              assigneeUserId: 1
+              releaseId: 2
+              progress: TO_DO
+  /development-tasks/1:
+    put:
+      summary: Update
+      responses: {}
+      tags:
+        - DevelopmentTask
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                productId:
+                  type: integer
+                assigneeUserId:
+                  type: integer
+                releaseId:
+                  type: integer
+                progress:
+                  type: string
+            example:
+              productId: 1
+              assigneeUserId: 1
+              releaseId: 2
+              progress: DONE
+    delete:
+      summary: Delete
+      responses: {}
+      tags:
+        - DevelopmentTask
+  /releases:
+    get:
+      summary: All
+      responses: {}
+      tags:
+        - Release
+      security:
+        - BearerAuth: []
+    post:
+      summary: Create
+      responses: {}
+      tags:
+        - Release
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                number:
+                  type: string
+                  format: utc-millisec
+                productId:
+                  type: integer
+                status:
+                  type: string
+            example:
+              number: '1.0'
+              productId: 1
+              status: ACTUAL
+  /releases/1:
+    put:
+      summary: Update
+      responses: {}
+      tags:
+        - Release
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                number:
+                  type: string
+                  format: utc-millisec
+                productId:
+                  type: integer
+                status:
+                  type: string
+            example:
+              number: '2.0'
+              productId: 1
+              status: DEPRECATED
+    delete:
+      summary: Delete
+      responses: {}
+      tags:
+        - Release
+  /release-checks:
+    get:
+      summary: All
+      responses: {}
+      tags:
+        - ReleaseCheck
+      security:
+        - BearerAuth: []
+    post:
+      summary: Create
+      responses: {}
+      tags:
+        - ReleaseCheck
+      security:
+        - BearerAuth: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                releaseId:
+                  type: integer
+                name:
+                  type: string
+                type:
+                  type: string
+                result:
+                  type: string
+            example:
+              releaseId: 3
+              name: testsi
+              type: REQUIRED
+              result: Okay
+  /release-checks/1:
+    put:
+      summary: Update
+      responses: {}
+      tags:
+        - ReleaseCheck
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                releaseId:
+                  type: integer
+                name:
+                  type: string
+                type:
+                  type: string
+                result:
+                  type: string
+            example:
+              releaseId: 2
+              name: work
+              type: REQUIRED
+              result: Zavoz
+    delete:
+      summary: Delete
+      responses: {}
+      tags:
+        - ReleaseCheck
+  /software-products:
+    get:
+      summary: All
+      responses: {}
+      tags:
+        - SoftwareProduct
+      security:
+        - BearerAuth: []
+    post:
+      summary: Create
+      responses: {}
+      tags:
+        - SoftwareProduct
+      security:
+        - BearerAuth: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                responsibleUserId:
+                  type: integer
+            example:
+              name: Gonki
+              responsibleUserId: 6
+  /software-products/1/responsible/6:
+    patch:
+      summary: ChangeResponsibleUser
+      responses: {}
+      tags:
+        - SoftwareProduct
+      security:
+        - BearerAuth: []
+  /software-products/1:
+    put:
+      summary: Update
+      responses: {}
+      tags:
+        - SoftwareProduct
+      security:
+        - BearerAuth: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                responsibleUserId:
+                  type: integer
+                currentReleaseId:
+                  type: integer
+            example:
+              name: MTUCI LMS 2.0
+              responsibleUserId: 1
+              currentReleaseId: 2
+    delete:
+      summary: Delete
+      responses: {}
+      tags:
+        - SoftwareProduct
+      security:
+        - BearerAuth: []
+  /users:
+    post:
+      summary: Create
+      parameters:
+        - name: X-XSRF-TOKEN
+          in: header
+          schema:
+            type: string
+          example: r6pjhtTr2RpPyTHtIYIfL89Zay3FnPIrqATrBqPbocyvIbftzplTsuWN7yxi-gbfFK8rS_48RhXw_8cGmTTSM8G_k_ubFtKP
+      responses: {}
+      tags:
+        - User
+      security:
+        - BearerAuth: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+            example:
+              username: Artem228
+    get:
+      summary: All
+      responses: {}
+      tags:
+        - User
+      security:
+        - BearerAuth: []
+  /users/6:
+    put:
+      summary: Update
+      parameters:
+        - name: X-XSRF-TOKEN
+          in: header
+          schema:
+            type: string
+          example: miyT6HPKKOdQMH_kehINDHtapHLcDhX2MMcXtYPnkcoqwURWqx2h20CuGYN9BU7RST85ORpjiUu6bCTbCKVzhrPeoPtP9CFm
+      responses: {}
+      tags:
+        - User
+      security:
+        - BearerAuth: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+            example:
+              username: Priplili
+  /users/17:
+    delete:
+      summary: Delete
+      parameters:
+        - name: X-XSRF-TOKEN
+          in: header
+          schema:
+            type: string
+          example: '{{xsrf_token}}'
+      responses: {}
+      tags:
+        - User
+      security:
+        - BearerAuth: []
+  /auth/csrf:
+    get:
+      summary: Csrf
+      responses: {}
+      tags:
+        - Auth
+  /auth/register:
+    post:
+      summary: Register
+      parameters:
+        - name: X-XSRF-TOKEN
+          in: header
+          schema:
+            type: string
+          example: '{{xsrf_token}}'
+      responses: {}
+      tags:
+        - Auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+            example:
+              username: Artem228
+              password: 123456qwerty
+  /auth/login:
+    post:
+      summary: Login
+      parameters:
+        - name: X-XSRF-TOKEN
+          in: header
+          schema:
+            type: string
+          example: '{{xsrf_token}}'
+      responses: {}
+      tags:
+        - Auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+            example:
+              username: Kurban1
+              password: 123456qwerty
+components:
+  securitySchemes:
+    BasicAuth:
+      type: http
+      scheme: basic
+    BearerAuth:
+      type: http
+      scheme: bearer
