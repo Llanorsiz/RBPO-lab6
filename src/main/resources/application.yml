@@ -1,3 +1,8 @@
+server:
+  ssl:
+    enabled: true
+    bundle: mybundle
+
 spring:
   datasource:
     url: ${DB_URL}
@@ -7,3 +12,14 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update
+
+  ssl:
+    bundle:
+      jks:
+        mybundle:
+          key:
+            alias: "courseca"
+          keystore:
+            location: "classpath:courseca.p12"
+            password: ${SSL_PK_PASSWORD}
+            type: "PKCS12"
